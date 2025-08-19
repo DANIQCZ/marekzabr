@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Marek Zábranský</title>
+<meta name="description" content="Marek Zábranský — hudba, rap, trénink. Z Přerova. V Ostrově byl pouze ve vězení. Syn Daniel, maminka Dana, přítelkyně Jarunka." />
+<style>
+  :root{
+    --bg:#0b1220; --card:#0f1720; --muted:#9fb0c8; --text:#eaf1ff;
+    --accent:#ff5a79; --accent2:#6f8cff; --glass:rgba(255,255,255,.03);
+    --radius:14px; --shadow: 0 12px 30px rgba(2,6,23,.6);
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(800px 600px at 10% -10%, rgba(111,140,255,.08), transparent 20%),
+      radial-gradient(800px 600px at 110% 20%, rgba(255,90,121,.06), transparent 18%),
+      var(--bg);
+    color:var(--text); -webkit-font-smoothing:antialiased; line-height:1.45;
+  }
+  .wrap{max-width:var(--maxw); margin:36px auto; padding:28px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .avatar-mini{
+    width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent2),var(--accent));
+    box-shadow:var(--shadow); font-weight:800; color:#fff; font-size:14px;
+    overflow:hidden;
+  }
+  .avatar-mini img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+  .brand h1{margin:0;font-size:20px}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+  .actions{display:flex;gap:10px;align-items:center}
+  .btn{
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.04); color:var(--text); padding:10px 12px;
+    border-radius:10px; cursor:pointer; font-weight:700; text-decoration:none
+  }
+  .btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent)); color:white; border:none}
+  .lang{display:flex; gap:6px}
+  .lang button{
+    background:var(--glass); border:1px solid rgba(255,255,255,.06);
+    color:var(--text); padding:8px 10px; border-radius:8px; cursor:pointer; font-weight:700
+  }
+  .lang button.active{background:linear-gradient(90deg,var(--accent2),var(--accent)); color:#fff; border:none}
+  main{display:grid;grid-template-columns:2fr 1fr; gap:20px}
+  @media(max-width:980px){ main{grid-template-columns:1fr} }
+  .card{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,.02)}
+  .hero{display:flex;gap:18px;align-items:center}
+  .avatar{
+    width:140px;height:140px;border-radius:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));
+    display:grid;place-items:center;font-size:40px;font-weight:800;color:#fff;flex:0 0 140px;
+    overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+  .hero h2{margin:0 0 6px;font-size:26px}
+  .hero p{margin:0;color:var(--muted)}
+  .meta{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .meta .tag{background:var(--glass); padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,.02)}
+  .about{margin-top:14px;color:#dfeafc}
+  .section-title{font-size:18px;margin:0 0 12px}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:720px){ .videos{grid-template-columns:1fr} }
+  .video-wrap{position:relative;padding-top:56.25%; overflow:hidden; border-radius:10px}
+  .video-wrap iframe{position:absolute; left:0;top:0;width:100%;height:100%;border:0;border-radius:10px}
+  .side .box{margin-bottom:12px}
+  .skills{display:flex;flex-direction:column;gap:8px}
+  .skill{display:flex;justify-content:space-between;align-items:center;background:var(--glass);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.02)}
+  footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+  a.link{color:var(--accent2);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar-mini" aria-hidden>
+          <img src="foto.jpg" alt="Marek Zábranský" />
+        </div>
+        <div>
+          <h1 data-i18n="name">Marek Zábranský</h1>
+          <p data-i18n="subtitle">Hudba · Rap · Trénink</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://youtube.com/@markusbeatz88?si=69OVuMuL123cIfL0" target="_blank" rel="noopener" data-i18n="youtubeBtn">YouTube kanál</a>
+        <a class="btn" href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn primary" href="#contact" data-i18n="contactBtn">Kontakt</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="csBtn" class="active" onclick="setLang('cs')">Česky</button>
+          <button id="enBtn" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- left column -->
+      <section>
+        <div class="card hero" aria-labelledby="about-title">
+          <div class="avatar">
+            <img src="foto.jpg" alt="Marek Zábranský" />
+          </div>
+          <div>
+            <h2 id="about-title" data-i18n="profileTitle">Profil</h2>
+            <p class="muted" data-i18n="profileMeta">Ročník 1989 · 36 let · Přerov</p>
+            <div class="meta" aria-hidden>
+              <div class="tag" data-i18n="tagRapper">Rapper</div>
+              <div class="tag" data-i18n="tagProducer">Producent</div>
+              <div class="tag" data-i18n="tagFitness">Trénink</div>
+            </div>
+            <p class="about" data-i18n="aboutText">
+              Marek je český hudebník a rapper z Přerova. Proslul skladbou věnovanou Ostrovu.
+              V Ostrově ale nikdy nebydlel — byl tam pouze ve vězení. Tvoří otevřeně a napřímo.
+              Pravidelně cvičí a umí se poprat, což je znát i na energii jeho vystoupení.
+            </p>
+          </div>
+        </div>
+        <!-- ... zbytek kódu beze změn ... -->
+      </section>
+
+      <!-- right column -->
+      <aside class="side">
+        <!-- beze změny -->
+      </aside>
+    </main>
+
+    <footer>
+      <small data-i18n="footer">© Marek Zábranský. Videa jsou vložená z YouTube.</small>
+    </footer>
+  </div>
+
+<script>
+  // původní i18n a funkce setLang beze změn
+  const i18n = { /* ... beze změn ... */ };
+  function setLang(lang){ /* ... beze změn ... */ }
+  setLang('cs');
+</script>
+</body>
+</html>
